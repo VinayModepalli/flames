@@ -1,6 +1,5 @@
 import React, { Component } from 'react';
 import './App.css';
-import {Animated} from "react-animated-css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faYoutube,
@@ -8,10 +7,6 @@ import {
   faInstagram,
   faGithub
 } from "@fortawesome/free-brands-svg-icons";
-import ReactGA from 'react-ga';
-
-ReactGA.initialize('UA-132664231-4');
-ReactGA.pageview('/homepage');
 
 class App extends Component{
   constructor(props){
@@ -119,11 +114,9 @@ class App extends Component{
           <br></br><br></br>
           <button className="btn btn-primary" onClick={this.handleSubmit}>Go</button>
         </form>
-        <Animated animationIn="fadeIn" animationOut="fadeOut" isVisible={true}>
-          <div>
+        <div key={this.state.rtext} className="animate__animated animate__fadeIn">
           <h2>{this.state.rtext}</h2>
-          </div>
-        </Animated>
+        </div>
         <br></br><br></br><br></br>
         <div className="container">
           <div className="row">
